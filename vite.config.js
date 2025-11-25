@@ -1,10 +1,14 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { netlifyPlugin } from "@netlify/vite-plugin";
 import path from "path";
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    netlifyPlugin(), // enables Netlify platform primitives during local dev
+  ],
   resolve: {
     alias: {
       // eslint-disable-next-line no-undef
